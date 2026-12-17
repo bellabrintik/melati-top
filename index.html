@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MELATI — Ruang Merenung, Memahami, dan Memperbaiki Diri</title>
+  <link rel="icon" type="image/svg+xml" href="melati-logo.svg">
+  <meta name="description" content="Kumpulan kajian tasawuf, tausiah singkat YouTube Shorts, dan renungan hati bersama KH Buya Syakur Yasin dari channel dakwah Islam MELATI." />
+
+  <!-- Google Fonts: Lora (Serif elegan untuk judul & kutipan) & Plus Jakarta Sans (UI & teks isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Palet Warna & Tipografi MELATI -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',       /* Latar belakang putih tulang lembut */
+            surface: '#FFFFFF',     /* Permukaan kartu bersih */
+            borderline: '#E8E5DE',  /* Garis batas tipis & hangat */
+            ink: '#1C1917',         /* Teks utama abu gelap */
+            muted: '#6B6661',       /* Teks sekunder lembut */
+            emeraldDark: '#1F4E3D', /* Aksen utama hijau zamrud gelap */
+            sage: '#2C5E4F',        /* Aksen sekunder / hover */
+            sageSoft: '#EAF1EE',    /* Latar belakang aksen lembut */
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1C1917;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-modal-in {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    #toastNotification {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink bg-cream selection:bg-sageSoft selection:text-emeraldDark">
+
+  <!-- =========================================================
+       1. NAVBAR MINIMALIS (STICKY + BLUR + IKON BUNGA MELATI SVG)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo + Ikon Bunga Melati SVG Minimalis -->
+      <a href="#" class="flex items-center gap-3">
+  <img src="melati-logo.svg" alt="Logo MELATI" class="h-9 w-auto object-contain">
+  <div class="flex flex-col">
+    <span class="font-serif text-xl font-semibold tracking-wider text-stone-800 leading-none">
+      MELATI
+    </span>
+    <span class="text-[11px] text-stone-500 tracking-wide mt-1">
+      Membangun Kesadaran
+    </span>
+  </div>
+</a>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#shorts" class="hover:text-emeraldDark transition-colors">Shorts</a>
+        <a href="#kajian-panjang" class="hover:text-emeraldDark transition-colors">Kajian Panjang</a>
+        <a href="#hikmah" class="hover:text-emeraldDark transition-colors">Catatan Hikmah</a>
+      </nav>
+
+      <!-- Tombol Subscribe YouTube & Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.youtube.com/@Melatitop"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium text-white bg-emeraldDark hover:bg-sage transition-colors shadow-sm"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span>Subscribe YouTube</span>
+        </a>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          class="md:hidden p-2.5 rounded-xl border border-borderline bg-surface text-ink hover:bg-sageSoft transition-colors"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-borderline bg-surface px-5 py-5 space-y-3">
+      <a href="#shorts" class="mobile-link block py-2 text-base font-medium text-ink hover:text-emeraldDark">Shorts</a>
+      <a href="#kajian-panjang" class="mobile-link block py-2 text-base font-medium text-ink hover:text-emeraldDark">Kajian Panjang</a>
+      <a href="#hikmah" class="mobile-link block py-2 text-base font-medium text-ink hover:text-emeraldDark">Catatan Hikmah</a>
+      <div class="pt-3 border-t border-borderline">
+        <a
+          href="https://www.youtube.com/@Melatitop"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-white bg-emeraldDark hover:bg-sage transition-colors"
+        >
+          <span>Subscribe YouTube MELATI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section id="beranda" class="pt-16 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase text-emeraldDark bg-sageSoft mb-6">
+          Dakwah Islam &amp; Tasawuf
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.25rem] leading-[1.2] font-medium text-ink mb-6">
+          Ruang Merenung, Memahami, dan Memperbaiki Diri
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed text-muted max-w-2xl mx-auto mb-10">
+          Kumpulan kajian tasawuf, renungan hati, dan tausiah penuh hikmah bersama <strong class="font-medium text-ink">KH Buya Syakur Yasin</strong> dari channel YouTube <strong class="font-medium text-ink">MELATI</strong>—hadir menemani langkah harian Anda menuju ketenangan jiwa.
+        </p>
+
+        <!-- Tombol CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="#shorts"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-medium text-white bg-emeraldDark hover:bg-sage transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>Tonton Kajian Shorts</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/@Melatitop"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium text-ink bg-surface border border-borderline hover:border-emeraldDark/50 hover:text-emeraldDark transition-colors"
+          >
+            <span>Kunjungi Channel</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <hr class="border-borderline" />
+    </div>
+
+    <!-- =========================================================
+         3. BAGIAN UTAMA — KAJIAN SINGKAT (YOUTUBE SHORTS 9:16)
+         ========================================================= -->
+    <section id="shorts" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Header & Pencarian -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-emeraldDark font-semibold mb-2">Kajian Singkat</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">
+              YouTube Shorts Pilihan
+            </h2>
+          </div>
+
+          <!-- Input Pencarian Real-time -->
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+            </svg>
+            <input
+              id="shortsSearchInput"
+              type="text"
+              placeholder="Cari judul atau tema kajian..."
+              class="w-full pl-11 pr-4 py-3 rounded-full text-sm bg-surface border border-borderline text-ink placeholder:text-muted/70 focus:outline-none focus:border-emeraldDark transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Filter Kategori Pills -->
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-2.5 mb-10">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+
+        <!-- Grid Vertikal Shorts: 2 kolom HP, 3 kolom tablet, 4 kolom desktop -->
+        <div id="shortsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Kartu Shorts dirender oleh JavaScript -->
+        </div>
+
+        <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
+        <div id="shortsEmptyState" class="hidden text-center py-16 px-4 bg-surface rounded-2xl border border-borderline">
+          <p class="font-serif text-xl text-ink mb-2">Kajian Shorts tidak ditemukan</p>
+          <p class="text-sm text-muted">Coba kata kunci lain atau pilih kategori "Semua".</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. BAGIAN KAJIAN LENGKAP (VIDEO PANJANG 16:9)
+         ========================================================= -->
+    <section id="kajian-panjang" class="py-20 sm:py-24 px-5 sm:px-8 bg-surface border-y border-borderline">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs uppercase tracking-[0.18em] text-emeraldDark font-semibold mb-2">Kajian Lengkap</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mb-3">
+            Video Panjang &amp; Pembahasan Utuh
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Simak ulasan mendalam seputar tasawuf, hikmah Al-Qur'an, dan penyucian jiwa dalam format kajian lengkap.
+          </p>
+        </div>
+
+        <!-- Grid 1 kolom HP, 3 kolom desktop (16:9) -->
+        <div id="longVideosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Kartu Video Panjang dirender oleh JavaScript -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. BAGIAN CATATAN HIKMAH (KUTIPAN PILIHAN)
+         ========================================================= -->
+    <section id="hikmah" class="py-20 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs uppercase tracking-[0.18em] text-emeraldDark font-semibold mb-2">Catatan Hikmah</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink mb-3">
+            Untaian Pengingat Hati
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Kutipan pilihan dari KH Buya Syakur Yasin untuk direnungkan atau dibagikan sebagai pengingat kebaikan.
+          </p>
+        </div>
+
+        <!-- Grid 3 Kartu Kutipan Minimalis -->
+        <div id="quotesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Kartu kutipan dirender oleh JavaScript -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="border-t border-borderline bg-surface py-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-md">
+        <span class="font-serif text-xl font-semibold text-ink">MELATI</span>
+        <p class="text-sm text-muted mt-2 leading-relaxed">
+          Channel dakwah Islam dan renungan tasawuf yang menghadirkan ruang teduh untuk merenung, memahami, dan memperbaiki diri.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 text-sm text-muted">
+        <a
+          href="https://www.youtube.com/@Melatitop"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-medium text-emeraldDark hover:text-sage transition-colors"
+        >
+          <span>YouTube @Melatitop</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <span class="hidden sm:inline text-borderline">|</span>
+        <span>&copy; 2026 MELATI. Hak Cipta Dilindungi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. MODAL PEMUTAR PINTAR (LAZY-LOAD ADAPTIF 9:16 & 16:9)
+       ========================================================= -->
+  <div
+    id="videoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/80 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalVideoTitle"
+  >
+    <!-- Wrapper Modal: ukuran berubah dinamis (max-w-[360px] untuk Shorts, max-w-3xl untuk 16:9) -->
+    <div id="videoModalDialog" class="w-full max-w-[360px] max-h-[92vh] flex flex-col bg-surface rounded-2xl overflow-hidden border border-borderline shadow-2xl animate-modal-in">
+      
+      <!-- Header Modal -->
+      <div class="flex items-start justify-between gap-3 px-4 py-3.5 border-b border-borderline shrink-0">
+        <div class="min-w-0">
+          <span id="modalVideoMeta" class="text-[11px] uppercase tracking-wider font-semibold text-emeraldDark block"></span>
+          <h3 id="modalVideoTitle" class="font-serif text-base sm:text-lg font-medium text-ink leading-snug line-clamp-2"></h3>
+        </div>
+        <button
+          id="closeVideoModalBtn"
+          type="button"
+          aria-label="Tutup pemutar video"
+          class="p-1.5 rounded-full text-muted hover:text-ink hover:bg-cream transition-colors shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Kontainer Iframe YouTube: rasio berubah dinamis (aspect-[9/16] atau aspect-video) -->
+      <div id="modalPlayerWrapper" class="relative w-full aspect-[9/16] max-h-[70vh] bg-ink mx-auto">
+        <div id="youtubeIframeContainer" class="w-full h-full"></div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-4 py-3 bg-cream/80 flex items-center justify-between gap-3 shrink-0 border-t border-borderline">
+        <span id="modalVideoSpeaker" class="text-xs text-muted truncate"></span>
+        <a
+          id="modalYtExternalLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium text-emeraldDark hover:text-sage hover:underline shrink-0"
+        >
+          Tonton di YouTube &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI ("Kutipan tersalin!")
+       ========================================================= -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none translate-y-2"
+    role="status"
+    aria-live="polite"
+  >
+    Kutipan tersalin!
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA VIDEO & LOGIKA INTERAKTIF
+       ========================================================= -->
+  <script>
+    /* =========================================================================
+       DATA YOUTUBE SHORTS (12 VIDEO ASLI CHANNEL MELATI)
+       -------------------------------------------------------------------------
+       Cara menambah Shorts baru di VS Code:
+       1. Ambil 11 karakter ID video dari link YouTube Shorts.
+          Contoh: https://www.youtube.com/shorts/5yklCESgccU -> id: "5yklCESgccU"
+       2. Tambahkan objek baru di dalam array `shortsData` di bawah ini.
+       3. Pilih category yang sesuai: "Tasawuf", "Renungan", atau "Sosial & Tafsir".
+       ========================================================================= */
+    const shortsData = [
+      {
+        id: "5yklCESgccU",
+        title: "Rahasia Amalan Lunas Hutang: Kenapa Wirid Ringan Terasa Berat?",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "1:16"
+      },
+      {
+        id: "LVN0HXUDHTw",
+        title: "Jangan Habiskan Hidup di Tempat Persinggahan",
+        category: "Renungan",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:59"
+      },
+      {
+        id: "bNYhR0Cv3Qk",
+        title: "Berbuat Baik, Jangan Berharap Balasan",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "0:28"
+      },
+      {
+        id: "R2AE-48UVKk",
+        title: "Mengapa Kebaikanmu Justru Menjadi Luka?",
+        category: "Renungan",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:48"
+      },
+      {
+        id: "QeGGqskuAvI",
+        title: "Jangan Panik, Jangan Gugup, Tetaplah Bersama Allah",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:54"
+      },
+      {
+        id: "g9mSuLD9s6s",
+        title: "Sudah Siapkah Kita Pulang Kepada Tuhan?",
+        category: "Renungan",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:18"
+      },
+      {
+        id: "m1h5WRmPHB8",
+        title: "Rajin Ibadah, Tapi Lupa Sesama?",
+        category: "Sosial & Tafsir",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:51"
+      },
+      {
+        id: "B5A0pgpVc1U",
+        title: "Jangan Tunggu Dipaksa Tuhan! Inilah Ultimatum Soal Harta",
+        category: "Renungan",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:51"
+      },
+      {
+        id: "_IA_gHeETz4",
+        title: "Jangan Menyuruh Allah Menghukum Orang Lain",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:53"
+      },
+      {
+        id: "7N7EiQlnp3I",
+        title: "Ayatnya Sama, Tafsirnya Berbeda: Tidak Perlu Saling Menyalahkan",
+        category: "Sosial & Tafsir",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:58"
+      },
+      {
+        id: "XBI2jSYRyno",
+        title: "Niat Baik Bisa Bergeser Tanpa Kita Sadari",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:57"
+      },
+      {
+        id: "fECvsOAZFOM",
+        title: "Mengupas Makna QS. Quraisy: Perspektif Ekonomi dalam Haji",
+        category: "Sosial & Tafsir",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "2:56"
+      }
+    ];
+
+    /* =========================================================================
+       DATA VIDEO PANJANG / KAJIAN LENGKAP (3 VIDEO ASLI CHANNEL MELATI)
+       -------------------------------------------------------------------------
+       Cara menambah Video Panjang baru di VS Code:
+       1. Ambil 11 karakter ID video setelah "v=" pada link YouTube.
+          Contoh: https://www.youtube.com/watch?v=DF6dmIlt_aM -> id: "DF6dmIlt_aM"
+       2. Tambahkan objek baru dengan format yang sama di array `longVideosData`.
+       ========================================================================= */
+    const longVideosData = [
+      {
+        id: "DF6dmIlt_aM",
+        title: "Pasrah Diri | Kunci Hidup Tenang dan Bahagia",
+        category: "Tasawuf",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "15:29",
+        summary: "Kunci kebahagiaan bukan banyaknya harta, melainkan lapang dada, memaafkan, menjaga harapan lewat doa, dan pasrah kepada Allah."
+      },
+      {
+        id: "f5vA6NOpFJQ",
+        title: "Kenapa Banyak Orang Tertarik Naik Haji?",
+        category: "Sosial & Tafsir",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "07:33",
+        summary: "Mengupas keindahan bahasa Al-Qur'an dalam seruan ibadah Haji yang disampaikan sebagai undangan lembut sehingga menumbuhkan kerinduan."
+      },
+      {
+        id: "eeyx0n7oPH0",
+        title: "Mengungkap Kesalahpahaman: Tinjauan Kritis Nilai-Nilai Al-Qur'an",
+        category: "Sosial & Tafsir",
+        speaker: "KH Buya Syakur Yasin",
+        duration: "22:04",
+        summary: "Tinjauan kritis tentang internalisasi nilai Al-Qur'an, membedakan tradisi budaya dengan ajaran inti Islam, serta rahmat bagi semesta."
+      }
+    ];
+
+    /* =========================================================================
+       DATA CATATAN HIKMAH (KUTIPAN PILIHAN)
+       ========================================================================= */
+    const quotesData = [
+      {
+        id: 1,
+        category: "Renungan",
+        text: "Yang membuat hidup berat bukan masalahnya, tetapi dendam, kecewa, dan kesedihan yang terus kita simpan di dalam hati.",
+        author: "KH Buya Syakur Yasin"
+      },
+      {
+        id: 2,
+        category: "Tasawuf",
+        text: "Doa bukan hanya tentang dikabulkan atau tidak, tetapi tentang menjaga harapan agar kita tetap mampu bangkit.",
+        author: "KH Buya Syakur Yasin"
+      },
+      {
+        id: 3,
+        category: "Tasawuf",
+        text: "Kaya bersama Allah, miskin bersama Allah. Sehat bersama Allah, sakit pun bersama Allah.",
+        author: "KH Buya Syakur Yasin"
+      }
+    ];
+
+    /* =========================================================================
+       STATE & ELEMEN DOM
+       ========================================================================= */
+    const categories = ["Semua", "Tasawuf", "Renungan", "Sosial & Tafsir"];
+    let activeCategory = "Semua";
+    let searchQuery = "";
+    let toastTimeout = null;
+
+    const categoryFiltersEl = document.getElementById("categoryFilters");
+    const shortsGridEl = document.getElementById("shortsGrid");
+    const shortsEmptyStateEl = document.getElementById("shortsEmptyState");
+    const shortsSearchInputEl = document.getElementById("shortsSearchInput");
+    const longVideosGridEl = document.getElementById("longVideosGrid");
+    const quotesGridEl = document.getElementById("quotesGrid");
+
+    // Elemen Modal Video
+    const videoModal = document.getElementById("videoModal");
+    const videoModalDialog = document.getElementById("videoModalDialog");
+    const modalPlayerWrapper = document.getElementById("modalPlayerWrapper");
+    const modalVideoMeta = document.getElementById("modalVideoMeta");
+    const modalVideoTitle = document.getElementById("modalVideoTitle");
+    const modalVideoSpeaker = document.getElementById("modalVideoSpeaker");
+    const youtubeIframeContainer = document.getElementById("youtubeIframeContainer");
+    const modalYtExternalLink = document.getElementById("modalYtExternalLink");
+    const closeVideoModalBtn = document.getElementById("closeVideoModalBtn");
+    const toastNotification = document.getElementById("toastNotification");
+
+    /* =========================================================================
+       RENDER FILTER KATEGORI SHORTS
+       ========================================================================= */
+    function renderCategoryFilters() {
+      categoryFiltersEl.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        const activeClass = "bg-emeraldDark text-white border-emeraldDark shadow-sm";
+        const inactiveClass = "bg-surface text-muted border-borderline hover:border-emeraldDark/50 hover:text-ink";
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="category-pill px-4 py-2 rounded-full text-sm font-medium border transition-colors ${isActive ? activeClass : inactiveClass}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".category-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderCategoryFilters();
+          renderShorts();
+        });
+      });
+    }
+
+    /* =========================================================================
+       RENDER KARTU YOUTUBE SHORTS (VERTIKAL 9:16)
+       ========================================================================= */
+    function renderShorts() {
+      const filtered = shortsData.filter(item => {
+        const matchesCat = activeCategory === "Semua" || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch =
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.speaker.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        shortsGridEl.innerHTML = "";
+        shortsEmptyStateEl.classList.remove("hidden");
+        return;
+      }
+
+      shortsEmptyStateEl.classList.add("hidden");
+      shortsGridEl.innerHTML = filtered.map(item => {
+        const thumbUrl = `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
+        const fallbackUrl = `https://placehold.co/360x640/EAF1EE/1F4E3D?text=MELATI+Shorts`;
+        return `
+          <article
+            onclick="openVideoModal('${item.id}', 'short')"
+            class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-sageSoft border border-borderline cursor-pointer shadow-sm hover:shadow-md transition-all"
+          >
+            <!-- Thumbnail YouTube -->
+            <img
+              src="${thumbUrl}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackUrl}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+
+            <!-- Gradient Overlay Bawah agar Teks Terbaca Jelas -->
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10"></div>
+
+            <!-- Badge Kategori (Kiri Atas) & Durasi (Kanan Atas) -->
+            <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-medium bg-surface/90 text-emeraldDark backdrop-blur-sm truncate">
+                ${item.category}
+              </span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium bg-ink/75 text-white backdrop-blur-sm shrink-0">
+                ${item.duration}
+              </span>
+            </div>
+
+            <!-- Tombol Play Elegan di Tengah -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-surface/90 text-emeraldDark flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-emeraldDark group-hover:text-white transition-all">
+                <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Judul Video & Nama Penceramah di Bawah -->
+            <div class="absolute bottom-0 inset-x-0 p-3.5 sm:p-4">
+              <h3 class="font-serif text-sm sm:text-[15px] font-medium text-white leading-snug line-clamp-3 mb-1.5">
+                ${item.title}
+              </h3>
+              <p class="text-[11px] text-white/80 truncate">
+                ${item.speaker}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       RENDER KARTU VIDEO PANJANG (HORIZONTAL 16:9)
+       ========================================================================= */
+    function renderLongVideos() {
+      longVideosGridEl.innerHTML = longVideosData.map(video => {
+        const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+        const fallbackUrl = `https://placehold.co/640x360/EAF1EE/1F4E3D?text=MELATI+Kajian`;
+        return `
+          <article
+            onclick="openVideoModal('${video.id}', 'long')"
+            class="group bg-cream rounded-2xl border border-borderline overflow-hidden hover:border-emeraldDark/50 hover:shadow-sm transition-all cursor-pointer flex flex-col"
+          >
+            <div class="relative aspect-video bg-sageSoft overflow-hidden">
+              <img
+                src="${thumbUrl}"
+                alt="${video.title}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-ink/15 group-hover:bg-ink/25 transition-colors flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-surface/95 text-emeraldDark flex items-center justify-center shadow-md group-hover:scale-110 group-hover:bg-emeraldDark group-hover:text-white transition-all">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface/90 text-emeraldDark backdrop-blur-sm">
+                ${video.category}
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-medium bg-ink/80 text-white">
+                ${video.duration}
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <h3 class="font-serif text-lg font-medium text-ink leading-snug mb-2 group-hover:text-emeraldDark transition-colors">
+                ${video.title}
+              </h3>
+              <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                ${video.summary}
+              </p>
+              <div class="pt-4 border-t border-borderline flex items-center justify-between gap-2">
+                <span class="text-xs text-muted truncate">${video.speaker}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emeraldDark group-hover:text-sage shrink-0">
+                  <span>Putar Kajian</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-5.197-3.027A1 1 0 008 9.027v5.946a1 1 0 001.555.832l5.197-3.027a1 1 0 000-1.61z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       RENDER KARTU CATATAN HIKMAH + TOMBOL SALIN KUTIPAN
+       ========================================================================= */
+    function renderQuotes() {
+      quotesGridEl.innerHTML = quotesData.map(quote => `
+        <article class="bg-surface rounded-2xl border border-borderline p-7 flex flex-col justify-between hover:border-emeraldDark/40 transition-colors">
+          <div>
+            <span class="inline-block text-[11px] uppercase tracking-wider font-semibold text-emeraldDark mb-4">
+              ${quote.category}
+            </span>
+            <blockquote class="font-serif italic text-lg text-ink leading-relaxed mb-6">
+              &ldquo;${quote.text}&rdquo;
+            </blockquote>
+          </div>
+
+          <div class="pt-4 border-t border-borderline flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-muted">&mdash; ${quote.author}</span>
+            <button
+              type="button"
+              onclick="copyQuote(${quote.id})"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-emeraldDark bg-sageSoft hover:bg-emeraldDark hover:text-white transition-colors shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              <span>Salin Kutipan</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* =========================================================================
+       FUNGSI SALIN KUTIPAN KE CLIPBOARD + TOAST "Kutipan tersalin!"
+       ========================================================================= */
+    function copyQuote(quoteId) {
+      const quote = quotesData.find(q => q.id === quoteId);
+      if (!quote) return;
+
+      const textToCopy = `"${quote.text}" — ${quote.author} (Channel MELATI)`;
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = textToCopy;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Kutipan tersalin!");
+      } catch (err) {
+        showToast("Gagal menyalin kutipan");
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    function showToast(message) {
+      toastNotification.textContent = message;
+      toastNotification.classList.remove("opacity-0", "translate-y-2");
+      toastNotification.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastNotification.classList.remove("opacity-100", "translate-y-0");
+        toastNotification.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
+
+    /* =========================================================================
+       MODAL PEMUTAR PINTAR (LAZY-LOAD VERTIKAL 9:16 vs HORIZONTAL 16:9)
+       ========================================================================= */
+    function openVideoModal(videoId, type) {
+      const sourceList = type === "short" ? shortsData : longVideosData;
+      const video = sourceList.find(v => v.id === videoId);
+      if (!video) return;
+
+      if (type === "short") {
+        videoModalDialog.classList.remove("max-w-3xl");
+        videoModalDialog.classList.add("max-w-[360px]");
+        modalPlayerWrapper.classList.remove("aspect-video");
+        modalPlayerWrapper.classList.add("aspect-[9/16]");
+        modalYtExternalLink.href = `https://www.youtube.com/shorts/${video.id}`;
+        modalVideoMeta.textContent = `Shorts • ${video.category} • ${video.duration}`;
+      } else {
+        videoModalDialog.classList.remove("max-w-[360px]");
+        videoModalDialog.classList.add("max-w-3xl");
+        modalPlayerWrapper.classList.remove("aspect-[9/16]");
+        modalPlayerWrapper.classList.add("aspect-video");
+        modalYtExternalLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+        modalVideoMeta.textContent = `Kajian Lengkap • ${video.category} • ${video.duration}`;
+      }
+
+      modalVideoTitle.textContent = video.title;
+      modalVideoSpeaker.textContent = video.speaker;
+
+      // Lazy-load: iframe baru dibuat saat modal dibuka
+      youtubeIframeContainer.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0"
+          title="${video.title}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
+
+      videoModal.classList.remove("hidden");
+      videoModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      // Hapus iframe agar audio/video langsung berhenti seketika
+      youtubeIframeContainer.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    shortsSearchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderShorts();
+    });
+
+    closeVideoModalBtn.addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !videoModal.classList.contains("hidden")) {
+        closeVideoModal();
+      }
+    });
+
+    // Menu Hamburger Mobile
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuIconOpen = document.getElementById("menuIconOpen");
+    const menuIconClose = document.getElementById("menuIconClose");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      menuIconOpen.classList.toggle("hidden", !isHidden);
+      menuIconClose.classList.toggle("hidden", isHidden);
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuIconOpen.classList.remove("hidden");
+        menuIconClose.classList.add("hidden");
+      });
+    });
+
+    /* =========================================================================
+       INISIALISASI HALAMAN
+       ========================================================================= */
+    renderCategoryFilters();
+    renderShorts();
+    renderLongVideos();
+    renderQuotes();
+  </script>
+</body>
+</html>
